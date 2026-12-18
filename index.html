@@ -7,88 +7,74 @@
 <title>@lastiman</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--white:#f2f1ef}
+:root{color-scheme:dark;--telegram:#229ED9}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#050505}
-body{min-height:100svh;overflow:hidden;color:var(--white);font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
-.page{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#171717 0%,#090909 36%,#050505 72%)}
-.grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
-.content{width:min(90vw,1400px);transform:translateY(-1vh);animation:appear 1.5s cubic-bezier(.16,1,.3,1) both}
-.kicker{margin:0 0 28px 8px;color:rgba(255,255,255,.38);font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase}
+body{min-height:100svh;overflow:hidden;color:#f2f1ef;font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+.page{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#171717 0%,#090909 38%,#050505 74%)}
+.content{width:min(90vw,1400px);transform:translateY(-1vh);animation:appear 1.6s cubic-bezier(.16,1,.3,1) both}
 h1{display:flex;width:max-content;max-width:100%;margin:0 0 48px -9px;font-size:clamp(5rem,15vw,14rem);font-weight:700;line-height:.78;letter-spacing:-.105em;white-space:nowrap;user-select:none}
-.letter{display:inline-block;transform-origin:50% 75%;transition:transform .8s cubic-bezier(.16,1,.3,1),color .6s ease,text-shadow .8s ease}
-h1:hover .letter{color:rgba(255,255,255,.68)}
-.letter:hover{color:#fff!important;transform:translateY(-.07em) rotate(-4deg);text-shadow:0 0 45px #ffffff22}
-.contact{position:relative;display:inline-flex;align-items:center;gap:32px;margin-left:7px;padding:16px 19px;border:1px solid #ffffff26;border-radius:3px;background:#ffffff08;color:#eee;text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;overflow:hidden;transition:background .7s cubic-bezier(.16,1,.3,1),border-color .7s ease,transform .7s cubic-bezier(.16,1,.3,1),padding .7s cubic-bezier(.16,1,.3,1)}
-.contact:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff12 50%,transparent 80%);transform:translateX(-120%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.letter{display:inline-block;transform-origin:50% 75%;transition:transform .9s cubic-bezier(.16,1,.3,1),color .7s ease,text-shadow .9s ease}
+h1:hover .letter{color:#bdbdbd}
+.letter:hover{color:#fff!important;transform:translateY(-.07em) rotate(-4deg);text-shadow:0 0 48px #ffffff30}
+.contact{position:relative;display:inline-flex;align-items:center;gap:28px;margin-left:7px;padding:15px 18px;border:1px solid #ffffff26;border-radius:4px;background:#ffffff08;color:#eee;text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;overflow:hidden;transition:background .7s cubic-bezier(.16,1,.3,1),border-color .7s ease,transform .7s cubic-bezier(.16,1,.3,1),padding .7s cubic-bezier(.16,1,.3,1)}
+.contact:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff15 50%,transparent 80%);transform:translateX(-120%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .contact:hover{transform:translateY(-4px);background:#ffffff12;border-color:#ffffff65;padding-inline:24px}
 .contact:hover:before{transform:translateX(120%)}
 .contact span,.contact svg{position:relative;z-index:1}
-.plane{width:17px;height:17px;transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.plane{width:21px;height:21px;fill:var(--telegram);filter:drop-shadow(0 0 7px #229ed955);transition:transform .65s cubic-bezier(.16,1,.3,1)}
 .contact:hover .plane{transform:translate(3px,-3px)}
-.footer{position:absolute;bottom:27px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#ffffff48;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
-.music{position:absolute;right:5vw;top:27px;display:flex;align-items:center;gap:10px;padding:9px 0;border:0;background:none;color:#ffffff75;font:500 9px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:color .4s ease}
-.music:hover{color:#fff}
-.bars{height:12px;display:flex;align-items:center;gap:2px}
-.bars i{display:block;width:2px;height:4px;background:currentColor;border-radius:2px}
-.music.playing .bars i{animation:wave .8s ease-in-out infinite alternate}
-.music.playing .bars i:nth-child(2){animation-delay:.2s}.music.playing .bars i:nth-child(3){animation-delay:.4s}.music.playing .bars i:nth-child(4){animation-delay:.1s}
-.flight{position:fixed;z-index:10;left:0;top:0;width:32px;height:32px;pointer-events:none;opacity:0;filter:drop-shadow(0 0 14px #fff8)}
-.flight.go{opacity:1;animation:fly .95s cubic-bezier(.16,1,.3,1) forwards}
-.flight svg{width:100%;height:100%;fill:#f5f5f5}
-.page.leaving .content{animation:vanish .65s ease forwards}
-@keyframes appear{from{opacity:0;transform:translateY(24px);filter:blur(10px)}to{opacity:1;transform:translateY(-1vh);filter:blur(0)}}
-@keyframes vanish{to{opacity:0;transform:scale(.97);filter:blur(12px)}}
-@keyframes fly{0%{transform:translate(var(--x),var(--y)) scale(.65) rotate(-20deg);opacity:0}12%{opacity:1}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(1.5) rotate(35deg);opacity:0}}
-@keyframes wave{from{height:3px}to{height:12px}}
-@media(max-width:650px){.content{width:88vw}.kicker{margin-left:4px;margin-bottom:23px;font-size:9px}h1{font-size:clamp(4rem,17.5vw,7.5rem);margin-left:-4px;margin-bottom:36px}.contact{margin-left:4px;padding:15px 16px}.footer{bottom:20px;font-size:8px}.music{top:20px}}
+.flight{position:fixed;z-index:20;left:0;top:0;width:66px;height:66px;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 10px #229ed9aa) drop-shadow(0 0 28px #229ed977)}
+.flight.go{opacity:1;animation:fly 1.08s cubic-bezier(.16,1,.3,1) forwards}
+.flight .disc{fill:var(--telegram)}
+.flight .paper{fill:#fff}
+.page.leaving .content{animation:vanish .72s ease forwards}
+@keyframes appear{from{opacity:0;transform:translateY(28px);filter:blur(12px)}to{opacity:1;transform:translateY(-1vh);filter:blur(0)}}
+@keyframes vanish{to{opacity:0;transform:scale(.96);filter:blur(14px)}}
+@keyframes fly{0%{transform:translate(var(--x),var(--y)) scale(.35) rotate(-18deg);opacity:0}12%{opacity:1}35%{transform:translate(calc(var(--x) + var(--dx)*.35),calc(var(--y) + var(--dy)*.35)) scale(1.25) rotate(8deg);opacity:1}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(1.8) rotate(28deg);opacity:0}}
+@media(max-width:650px){.content{width:88vw}h1{font-size:clamp(4rem,17.5vw,7.5rem);margin-left:-4px;margin-bottom:36px}.contact{margin-left:4px;padding:15px 16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <main class="page" id="page">
-<div class="grain"></div>
-<button class="music" id="musicToggle" type="button" aria-label="Play background music">
-<span class="bars"><i></i><i></i><i></i><i></i></span><span id="musicLabel">music off</span>
-</button>
-<section class="content">
-<p class="kicker">a little place on the internet</p>
+<section class="content" aria-label="Personal page">
 <h1 aria-label="@lastiman"><span class="letter">@</span><span class="letter">l</span><span class="letter">a</span><span class="letter">s</span><span class="letter">t</span><span class="letter">i</span><span class="letter">m</span><span class="letter">a</span><span class="letter">n</span></h1>
 <a class="contact" id="contact" href="https://t.me/lastiman" aria-label="Contact @lastiman on Telegram">
 <span>contact</span>
 <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 3.2 18.5 20c-.25 1.18-.92 1.47-1.87.92l-5.17-3.81-2.5 2.4c-.28.28-.52.52-1.06.52l.38-5.27 9.6-8.67c.42-.38-.09-.59-.65-.21L5.36 13.32.25 11.72c-1.11-.35-1.13-1.11.23-1.65L20.45 2.4c.92-.34 1.73.22 1.35.8Z"/></svg>
 </a>
 </section>
-<footer class="footer"><span>@lastiman</span><span>telegram / online</span></footer>
-<audio id="audio" src="./music.mp3" loop preload="none"></audio>
-<svg class="flight" id="flight" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 3.2 18.5 20c-.25 1.18-.92 1.47-1.87.92l-5.17-3.81-2.5 2.4c-.28.28-.52.52-1.06.52l.38-5.27 9.6-8.67c.42-.38-.09-.59-.65-.21L5.36 13.32.25 11.72c-1.11-.35-1.13-1.11.23-1.65L20.45 2.4c.92-.34 1.73.22 1.35.8Z"/></svg>
+<audio id="audio" src="./music.mp3" loop autoplay preload="auto"></audio>
+<svg class="flight" id="flight" viewBox="0 0 48 48" aria-hidden="true">
+<circle class="disc" cx="24" cy="24" r="23"/>
+<path class="paper" d="m36.9 12.3-5.1 24.2c-.38 1.76-1.4 2.2-2.8 1.38l-7.46-5.5-3.62 3.47c-.4.4-.75.75-1.53.75l.55-7.62 13.86-12.52c.6-.55-.13-.85-.94-.3L13.12 28.6l-7.39-2.32c-1.6-.5-1.63-1.6.33-2.38l28.9-11.15c1.33-.5 2.5.32 1.94 1.55Z"/>
+</svg>
 </main>
 <script>
 const audio=document.getElementById("audio");
-const musicToggle=document.getElementById("musicToggle");
-const musicLabel=document.getElementById("musicLabel");
 const contact=document.getElementById("contact");
 const flight=document.getElementById("flight");
 const page=document.getElementById("page");
-let playing=false;
-async function toggleMusic(){
-  if(!playing){try{await audio.play();playing=true;musicToggle.classList.add("playing");musicLabel.textContent="music on";musicToggle.setAttribute("aria-label","Pause background music")}catch(e){musicLabel.textContent="add music.mp3"}}else{audio.pause();playing=false;musicToggle.classList.remove("playing");musicLabel.textContent="music off";musicToggle.setAttribute("aria-label","Play background music")}
-}
-musicToggle.addEventListener("click",toggleMusic);
-contact.addEventListener("click",async event=>{
+let musicStarted=false;
+function startMusic(){if(musicStarted)return;audio.volume=.32;audio.play().then(()=>{musicStarted=true}).catch(()=>{});}
+startMusic();
+document.addEventListener("pointerdown",startMusic,{once:true});
+document.addEventListener("keydown",startMusic,{once:true});
+contact.addEventListener("click",event=>{
   event.preventDefault();
+  startMusic();
   const rect=contact.getBoundingClientRect();
-  const x=rect.left+rect.width-26, y=rect.top+rect.height/2-16;
+  const x=rect.left+rect.width-27,y=rect.top+rect.height/2-33;
   flight.style.setProperty("--x",x+"px");
   flight.style.setProperty("--y",y+"px");
-  flight.style.setProperty("--dx",(window.innerWidth-x+40)+"px");
-  flight.style.setProperty("--dy",(-y-40)+"px");
+  flight.style.setProperty("--dx",(window.innerWidth-x+80)+"px");
+  flight.style.setProperty("--dy",(-y-65)+"px");
   flight.classList.remove("go");void flight.offsetWidth;flight.classList.add("go");
   page.classList.add("leaving");
-  if(!playing){try{await audio.play();playing=true}catch(e){}}
-  window.setTimeout(()=>{window.location.href=contact.href},780);
+  window.setTimeout(()=>{window.location.href=contact.href},900);
 });
 </script>
 </body>

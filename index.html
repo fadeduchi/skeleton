@@ -34,7 +34,7 @@ h1:hover .letter{color:#bdbdbd}
 @keyframes appear{from{opacity:0;transform:translateY(28px);filter:blur(12px)}to{opacity:1;transform:translateY(-1vh);filter:blur(0)}}
 @keyframes vanish{to{opacity:0;transform:scale(.96);filter:blur(14px)}}
 @keyframes fly{0%{transform:translate(var(--x),var(--y)) scale(.35) rotate(-18deg);opacity:0}12%{opacity:1}35%{transform:translate(calc(var(--x) + var(--dx)*.35),calc(var(--y) + var(--dy)*.35)) scale(1.25) rotate(8deg);opacity:1}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(1.8) rotate(28deg);opacity:0}}
-@media(max-width:650px){.content{width:88vw}h1{font-size:clamp(3.3rem,14vw,7.5rem);margin:0 auto 34px;letter-spacing:-.06em}.sound{margin-bottom:42px}.contact{margin:0 auto;padding:15px 16px}}
+@media(max-width:650px){.content{width:88vw}h1{font-size:clamp(3.3rem,14vw,7.5rem);margin:0 auto 34px;letter-spacing:-.06em}.contact{margin:0 auto;padding:15px 16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -42,7 +42,7 @@ h1:hover .letter{color:#bdbdbd}
 <main class="page" id="page">
 <section class="content" aria-label="Personal page">
 <h1 aria-label="@lastiman"><span class="letter">@</span><span class="letter">l</span><span class="letter">a</span><span class="letter">s</span><span class="letter">t</span><span class="letter">i</span><span class="letter">m</span><span class="letter">a</span><span class="letter">n</span></h1>
-<button class="sound" id="sound" type="button" aria-label="Play music"><span class="sound-orb"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10 6l-7 4.5z"/></svg></span><span id="sound-label">click to enter</span></button>\n<a class="contact" id="contact" href="https://t.me/lastiman" aria-label="Contact @lastiman on Telegram">
+<a class="contact" id="contact" href="https://t.me/lastiman" aria-label="Contact @lastiman on Telegram">
 <span>contact</span>
 <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 3.2 18.5 20c-.25 1.18-.92 1.47-1.87.92l-5.17-3.81-2.5 2.4c-.28.28-.52.52-1.06.52l.38-5.27 9.6-8.67c.42-.38-.09-.59-.65-.21L5.36 13.32.25 11.72c-1.11-.35-1.13-1.11.23-1.65L20.45 2.4c.92-.34 1.73.22 1.35.8Z"/></svg>
 </a>
